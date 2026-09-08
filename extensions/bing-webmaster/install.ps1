@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw "Python 3 required" }
-$SkillDir = Join-Path $HOME ".claude/skills"
-$SettingsJson = Join-Path $HOME ".claude/settings.json"
+$SkillDir = Join-Path $HOME ".qwen/skills"
+$SettingsJson = Join-Path $HOME ".qwen/settings.json"
 if (-not (Test-Path (Join-Path $SkillDir "seo"))) { throw "claude-seo not installed" }
 $BingKey = (Read-Host "Bing Webmaster Tools API key" -AsSecureString)
 $IdxKey  = Read-Host "IndexNow host key (32+ chars)"

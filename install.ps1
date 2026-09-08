@@ -111,14 +111,14 @@ try {
 }
 
 # Set paths
-$SkillDir = "$env:USERPROFILE\.claude\skills\seo"
-$AgentDir = "$env:USERPROFILE\.claude\agents"
-$RepoUrl = "https://github.com/AgriciDaniel/claude-seo"
+$SkillDir = "$env:USERPROFILE\.qwen\skills\qwen-seo"
+$AgentDir = "$env:USERPROFILE\.qwen\agents"
+$RepoUrl = "https://github.com/vagnerdearaujo/qwen-seo"
 # Pin to a specific release tag to prevent silent updates from main.
 # This default MUST be bumped on every release. CI guard
 # (tests/test_manifest_consistency.py) enforces this matches plugin.json.
 # Override: $env:CLAUDE_SEO_TAG = 'main'; .\install.ps1
-$RepoTag = if ($env:CLAUDE_SEO_TAG) { $env:CLAUDE_SEO_TAG } else { 'v2.2.5' }
+$RepoTag = if ($env:CLAUDE_SEO_TAG) { $env:CLAUDE_SEO_TAG } else { 'main' }
 
 # Create directories
 New-Item -ItemType Directory -Force -Path $SkillDir | Out-Null
@@ -141,7 +141,7 @@ try {
 
     # Copy skill files
     Write-Host "=> Installing skill files..." -ForegroundColor Yellow
-    $skillSource = Join-Path $TempDir 'skills\seo'
+    $skillSource = Join-Path $TempDir 'skills\qwen-seo'
     if (-not (Test-Path $skillSource)) {
         throw "Could not find skill source folder in repo clone."
     }
@@ -266,7 +266,7 @@ try {
     # Manual installs do not receive plugin bin/ PATH injection. Rewrite only
     # the canonical runtime token in installed Markdown. Claude Code's Bash tool
     # expands $HOME on Windows as well as Unix.
-    $manualRunner = '"$HOME/.claude/skills/seo/bin/claude-seo" run'
+    $manualRunner = '"$HOME/.qwen/skills/qwen-seo/bin/claude-seo" run'
     $installedDocs = @()
     Get-ChildItem -Path $SkillsPath -Directory | ForEach-Object {
         $sourceRoot = $_.FullName
@@ -306,8 +306,8 @@ try {
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     $installedDocs | ForEach-Object {
         $text = [System.IO.File]::ReadAllText($_.FullName)
-        $manualSetup = '"$HOME/.claude/skills/seo/bin/claude-seo" setup'
-        $manualDoctor = '"$HOME/.claude/skills/seo/bin/claude-seo" doctor'
+        $manualSetup = '"$HOME/.qwen/skills/qwen-seo/bin/claude-seo" setup'
+        $manualDoctor = '"$HOME/.qwen/skills/qwen-seo/bin/claude-seo" doctor'
         $updated = $text.Replace('claude-seo run', $manualRunner)
         $updated = $updated.Replace('claude-seo setup', $manualSetup)
         $updated = $updated.Replace('claude-seo doctor', $manualDoctor)

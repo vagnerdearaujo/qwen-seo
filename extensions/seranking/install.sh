@@ -10,8 +10,8 @@
 set -euo pipefail
 
 main() {
-    SKILL_DIR="${HOME}/.claude/skills"
-    SETTINGS_JSON="${HOME}/.claude/settings.json"
+    SKILL_DIR="${HOME}/.qwen/skills"
+    SETTINGS_JSON="${HOME}/.qwen/settings.json"
 
     echo "════════════════════════════════════════"
     echo "║ Claude SEO — SE Ranking extension    ║"

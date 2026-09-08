@@ -5,10 +5,10 @@ set -euo pipefail
 # Wraps everything in main() to prevent partial execution on network failure
 
 main() {
-    SKILL_DIR="${HOME}/.claude/skills/seo-firecrawl"
-    AGENT_DIR="${HOME}/.claude/agents"
-    SEO_SKILL_DIR="${HOME}/.claude/skills/seo"
-    SETTINGS_FILE="${HOME}/.claude/settings.json"
+    SKILL_DIR="${HOME}/.qwen/skills/seo-firecrawl"
+    AGENT_DIR="${HOME}/.qwen/agents"
+    SEO_SKILL_DIR="${HOME}/.qwen/skills/qwen-seo"
+    SETTINGS_FILE="${HOME}/.qwen/settings.json"
 
     echo "════════════════════════════════════════"
     echo "║   Firecrawl Extension - Installer    ║"
@@ -121,7 +121,7 @@ print('  v MCP server configured in settings.json')
 PY
     if [ $? -ne 0 ]; then
         echo "  Warning: Could not auto-configure MCP server."
-        echo "  Add the firecrawl-mcp server manually to ~/.claude/settings.json"
+        echo "  Add the firecrawl-mcp server manually to ~/.qwen/settings.json"
         echo "  See: extensions/firecrawl/docs/FIRECRAWL-SETUP.md"
     fi
 

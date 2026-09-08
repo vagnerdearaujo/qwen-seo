@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # claude-seo manual-install uninstaller (Unix / macOS / Linux)
 #
-# Removes the orchestrator skill (~/.claude/skills/seo), all sub-skills
-# (~/.claude/skills/seo-*), and all sub-agents (~/.claude/agents/seo-*.md).
+# Removes the orchestrator skill (~/.qwen/skills/seo), all sub-skills
+# (~/.qwen/skills/seo-*), and all sub-agents (~/.qwen/agents/seo-*.md).
 #
 # Uses glob enumeration rather than a hardcoded list so future skill
 # additions are cleaned up automatically without releasing a new
@@ -13,8 +13,8 @@
 #   /plugin marketplace remove AgriciDaniel/claude-seo
 set -euo pipefail
 
-SKILL_DIR="${HOME}/.claude/skills"
-AGENT_DIR="${HOME}/.claude/agents"
+SKILL_DIR="${HOME}/.qwen/skills"
+AGENT_DIR="${HOME}/.qwen/agents"
 
 main() {
     echo "→ Uninstalling Claude SEO..."

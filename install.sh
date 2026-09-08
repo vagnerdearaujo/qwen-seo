@@ -5,14 +5,14 @@ set -euo pipefail
 # Wraps everything in main() to prevent partial execution on network failure
 
 main() {
-    SKILL_DIR="${HOME}/.claude/skills/seo"
-    AGENT_DIR="${HOME}/.claude/agents"
-    REPO_URL="https://github.com/AgriciDaniel/claude-seo"
+    SKILL_DIR="${HOME}/.qwen/skills/qwen-seo"
+    AGENT_DIR="${HOME}/.qwen/agents"
+    REPO_URL="https://github.com/vagnerdearaujo/qwen-seo"
     # Pin to a specific release tag to prevent silent updates from main.
     # This default MUST be bumped on every release. CI guard
     # (tests/test_manifest_consistency.py) enforces this matches plugin.json.
     # Override: CLAUDE_SEO_TAG=main bash install.sh
-    REPO_TAG="${CLAUDE_SEO_TAG:-v2.2.5}"
+    REPO_TAG="${CLAUDE_SEO_TAG:-main}"
 
     echo "════════════════════════════════════════"
     echo "║   Claude SEO - Installer             ║"
@@ -38,13 +38,13 @@ main() {
 
     # Copy skill files
     echo "→ Installing skill files..."
-    cp -r "${TEMP_DIR}/claude-seo/skills/seo/"* "${SKILL_DIR}/"
+    cp -r "${TEMP_DIR}/claude-seo/skills/qwen-seo/"* "${SKILL_DIR}/"
 
     # Copy sub-skills
     if [ -d "${TEMP_DIR}/claude-seo/skills" ]; then
         for skill_dir in "${TEMP_DIR}/claude-seo/skills"/*/; do
             skill_name=$(basename "${skill_dir}")
-            target="${HOME}/.claude/skills/${skill_name}"
+            target="${HOME}/.qwen/skills/${skill_name}"
             mkdir -p "${target}"
             cp -r "${skill_dir}"* "${target}/"
         done
@@ -108,7 +108,7 @@ main() {
                 for ext_skill in "${ext_dir}skills"/*/; do
                     [ -d "${ext_skill}" ] || continue
                     ext_skill_name=$(basename "${ext_skill}")
-                    target="${HOME}/.claude/skills/${ext_skill_name}"
+                    target="${HOME}/.qwen/skills/${ext_skill_name}"
                     mkdir -p "${target}"
                     cp -r "${ext_skill}"* "${target}/"
                 done
@@ -139,9 +139,9 @@ main() {
     rewrite_doc() {
         local doc="$1" temp_doc
         temp_doc="${doc}.claude-seo-tmp"
-        sed -e 's#claude-seo run#"$HOME/.claude/skills/seo/bin/claude-seo" run#g' \
-            -e 's#claude-seo setup#"$HOME/.claude/skills/seo/bin/claude-seo" setup#g' \
-            -e 's#claude-seo doctor#"$HOME/.claude/skills/seo/bin/claude-seo" doctor#g' \
+        sed -e 's#claude-seo run#"$HOME/.qwen/skills/qwen-seo/bin/claude-seo" run#g' \
+            -e 's#claude-seo setup#"$HOME/.qwen/skills/qwen-seo/bin/claude-seo" setup#g' \
+            -e 's#claude-seo doctor#"$HOME/.qwen/skills/qwen-seo/bin/claude-seo" doctor#g' \
             "${doc}" > "${temp_doc}"
         mv "${temp_doc}" "${doc}"
     }
@@ -150,7 +150,7 @@ main() {
         skill_name=$(basename "${source_root}")
         while IFS= read -r -d '' source_doc; do
             relative_doc=${source_doc#"${source_root}/"}
-            doc="${HOME}/.claude/skills/${skill_name}/${relative_doc}"
+            doc="${HOME}/.qwen/skills/${skill_name}/${relative_doc}"
             [ -f "${doc}" ] && rewrite_doc "${doc}"
         done < <(find "${source_root}" -type f -name '*.md' -print0)
     done
@@ -159,7 +159,7 @@ main() {
         skill_name=$(basename "${source_root}")
         while IFS= read -r -d '' source_doc; do
             relative_doc=${source_doc#"${source_root}/"}
-            doc="${HOME}/.claude/skills/${skill_name}/${relative_doc}"
+            doc="${HOME}/.qwen/skills/${skill_name}/${relative_doc}"
             [ -f "${doc}" ] && rewrite_doc "${doc}"
         done < <(find "${source_root}" -type f -name '*.md' -print0)
     done

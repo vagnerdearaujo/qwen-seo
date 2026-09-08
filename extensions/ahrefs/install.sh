@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Claude SEO — Ahrefs extension installer.
 #
-# Wires the official @ahrefs/mcp server into ~/.claude/settings.json and
-# copies the seo-ahrefs mirror skill into ~/.claude/skills/.
+# Wires the official @ahrefs/mcp server into ~/.qwen/settings.json and
+# copies the seo-ahrefs mirror skill into ~/.qwen/skills/.
 #
 # Prereq: an Ahrefs API token. Get one at https://ahrefs.com/api.
 set -euo pipefail
 
 main() {
-    SKILL_DIR="${HOME}/.claude/skills"
-    SETTINGS_JSON="${HOME}/.claude/settings.json"
+    SKILL_DIR="${HOME}/.qwen/skills"
+    SETTINGS_JSON="${HOME}/.qwen/settings.json"
 
     echo "════════════════════════════════════════"
     echo "║   Claude SEO — Ahrefs extension      ║"
@@ -46,7 +46,7 @@ main() {
     cp "${SOURCE_DIR}/skills/seo-ahrefs/SKILL.md" "${SKILL_DIR}/seo-ahrefs/SKILL.md"
     echo "✓ Installed skill: ${SKILL_DIR}/seo-ahrefs/SKILL.md"
 
-    # Merge MCP config into ~/.claude/settings.json atomically.
+    # Merge MCP config into ~/.qwen/settings.json atomically.
     mkdir -p "$(dirname "${SETTINGS_JSON}")"
     python3 - "${SETTINGS_JSON}" "${AHREFS_TOKEN}" <<'PY'
 import json

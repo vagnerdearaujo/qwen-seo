@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw "Python 3 required" }
-$SkillDir = Join-Path $HOME ".claude/skills"
-$SettingsJson = Join-Path $HOME ".claude/settings.json"
+$SkillDir = Join-Path $HOME ".qwen/skills"
+$SettingsJson = Join-Path $HOME ".qwen/settings.json"
 if (-not (Test-Path (Join-Path $SkillDir "seo"))) { throw "claude-seo not installed" }
 $Key = Read-Host "Profound API key" -AsSecureString
 $Plain = [System.Net.NetworkCredential]::new("", $Key).Password

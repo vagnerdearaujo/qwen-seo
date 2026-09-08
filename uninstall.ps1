@@ -1,8 +1,8 @@
 #!/usr/bin/env pwsh
 # claude-seo manual-install uninstaller (Windows)
 #
-# Removes the orchestrator skill (~/.claude/skills/seo), all sub-skills
-# (~/.claude/skills/seo-*), and all sub-agents (~/.claude/agents/seo-*.md).
+# Removes the orchestrator skill (~/.qwen/skills/seo), all sub-skills
+# (~/.qwen/skills/seo-*), and all sub-agents (~/.qwen/agents/seo-*.md).
 #
 # Uses glob enumeration rather than a hardcoded list so future skill
 # additions are cleaned up automatically without releasing a new
